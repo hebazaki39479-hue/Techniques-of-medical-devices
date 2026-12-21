@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biomedical Equipment Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--teal:#0e7490;--teal-light:#22d3ee;--red:#ef4444;--green:#10b981;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);min-height:100vh;overflow-x:hidden;padding-bottom:80px;}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;animation:drift 12s ease-in-out infinite alternate;}
+.orb1{width:500px;height:500px;background:#0e7490;top:-100px;left:-100px;}
+.orb2{width:400px;height:400px;background:#0f766e;top:40%;right:-80px;animation-delay:3s;}
+.orb3{width:300px;height:300px;background:#1d4ed8;bottom:10%;left:20%;animation-delay:6s;}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,40px) scale(1.08)}}
+.sticky{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(10,22,40,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(14,116,144,.3);padding:10px 20px;}
+.sticky-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.pill{padding:5px 14px;border-radius:20px;font-size:.8em;font-weight:600;white-space:nowrap;}
+.pill-q{background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.2);}
+.pill-c{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid #10b981;}
+.pill-w{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid #ef4444;}
+.pill-p{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid #f59e0b;}
+.pill-t{background:rgba(34,211,238,.12);color:#67e8f9;border:1px solid rgba(34,211,238,.4);font-variant-numeric:tabular-nums;}
+.hbtns{margin-inline-start:auto;display:flex;gap:6px;}
+.hbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e2e8f0;border-radius:20px;padding:5px 14px;font-size:.8em;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.hbtn:hover{background:rgba(255,255,255,.18);}
+.prog-wrap{flex-basis:100%;background:rgba(255,255,255,.1);border-radius:8px;height:5px;overflow:hidden;}
+.prog-fill{background:linear-gradient(90deg,var(--teal),var(--teal-light));height:100%;border-radius:8px;transition:width .5s;}
+#startScreen{position:relative;z-index:1;max-width:700px;margin:60px auto 0;padding:20px;}
+.start-card{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(14,116,144,.4);border-radius:24px;padding:44px 40px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);}
+.cross-icon{font-size:3.5em;display:block;text-align:center;margin-bottom:14px;animation:pulse-icon 3s ease-in-out infinite;}
+@keyframes pulse-icon{0%,100%{transform:scale(1);filter:drop-shadow(0 0 15px rgba(34,211,238,.4))}50%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(34,211,238,.8))}}
+.start-card h1{font-family:'Playfair Display',serif;font-size:2.2em;font-weight:900;color:#fff;text-align:center;margin-bottom:6px;}
+.subtitle{text-align:center;color:var(--teal-light);font-size:.95em;margin-bottom:4px;opacity:.85;}
+.by-line{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 28px;}
+.by-line::before,.by-line::after{content:"";flex:1;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.7));}
+.by-line::after{background:linear-gradient(270deg,transparent,rgba(34,211,238,.7));}
+.by-line .by{color:#94a3b8;font-size:.85em;font-weight:500;letter-spacing:.25em;text-transform:uppercase;}
+.by-line .name{font-family:'Playfair Display',serif;font-size:1.9em;font-weight:900;letter-spacing:.03em;background:linear-gradient(135deg,#ffffff 0%,#22d3ee 60%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(34,211,238,.45));}
+.section-label{color:#94a3b8;font-size:.8em;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.filter-btn{padding:7px 16px;border-radius:20px;cursor:pointer;font-size:.85em;font-weight:500;transition:all .2s;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#94a3b8;font-family:'DM Sans',sans-serif;}
+.filter-btn:hover{border-color:var(--teal-light);color:var(--teal-light);background:rgba(34,211,238,.08);}
+.filter-btn.active{background:linear-gradient(135deg,rgba(14,116,144,.5),rgba(34,211,238,.2));border-color:var(--teal-light);color:var(--teal-light);box-shadow:0 0 14px rgba(34,211,238,.2);}
+.toggles{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.tg{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);cursor:pointer;color:#cbd5e1;font-size:.92em;transition:border-color .2s,background .2s;}
+.tg:hover{border-color:rgba(34,211,238,.5);}
+.tg strong{display:block;color:#fff;font-weight:600;}
+.tg small{color:#94a3b8;font-size:.85em;}
+.tg input{position:absolute;opacity:0;pointer-events:none;}
+.tg .sw{width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.18);position:relative;flex-shrink:0;transition:background .2s;}
+.tg .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;}
+.tg input:checked+.sw{background:linear-gradient(135deg,var(--teal),var(--teal-light));}
+.tg input:checked+.sw::after{transform:translateX(20px);}
+.tg input:focus-visible+.sw{outline:3px solid var(--teal-light);outline-offset:2px;}
+.tg:has(input:checked){border-color:var(--teal-light);background:rgba(34,211,238,.08);}
+.start-info{color:#64748b;font-size:.9em;text-align:center;margin-bottom:22px;}
+.start-info span{color:var(--teal-light);font-weight:700;}
+.resume-box{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:rgba(245,158,11,.12);border:1px solid #f59e0b;color:#fde68a;font-size:.9em;margin-bottom:22px;}
+.resume-box button{padding:7px 16px;border-radius:20px;border:0;cursor:pointer;font-weight:700;font-family:'DM Sans',sans-serif;}
+.resume-box .go{background:#f59e0b;color:#1c1203;}
+.resume-box .no{background:rgba(255,255,255,.12);color:#fde68a;margin-inline-start:6px;}
+.btn-start{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.1em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .25s;box-shadow:0 8px 30px rgba(14,116,144,.5);}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(14,116,144,.6);}
+#quizWrapper{display:none;padding-top:95px;position:relative;z-index:1;}
+.sec-hdr{max-width:860px;margin:30px auto 4px;padding:0 18px;display:flex;align-items:center;gap:14px;scroll-margin-top:calc(var(--sh,110px) + 4px);}
+.sec-hdr .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(14,116,144,.5),transparent);}
+.sec-hdr .line.r{background:linear-gradient(270deg,rgba(14,116,144,.5),transparent);}
+.sec-hdr .lbl{color:var(--teal-light);font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;background:rgba(14,116,144,.2);border:1px solid rgba(14,116,144,.4);padding:4px 14px;border-radius:20px;}
+.q-card{max-width:860px;margin:16px auto;padding:26px 30px;background:rgba(255,255,255,.97);border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.3);border-left:5px solid rgba(14,116,144,.3);transition:border-color .35s;animation:slideIn .3s ease both;scroll-margin-top:calc(var(--sh,110px) + 8px);}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.q-card.answered-correct{border-left-color:var(--green);}
+.q-card.answered-wrong{border-left-color:var(--red);}
+.q-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.q-num{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;min-width:36px;height:36px;padding:0 10px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;flex-shrink:0;}
+.cat-tag{background:linear-gradient(135deg,#0e7490,#0891b2);color:#fff;padding:3px 12px;border-radius:20px;font-size:.72em;font-weight:600;}
+.type-tag{background:#f1f5f9;color:#475569;padding:3px 12px;border-radius:20px;font-size:.72em;font-weight:600;border:1px solid #cbd5e1;}
+.q-fig{border-left:4px solid var(--teal);background:#ecfeff;color:#155e75;padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:14px;font-size:.9em;line-height:1.6;}
+.q-fig b{display:block;font-size:.8em;margin-bottom:2px;}
+.q-img{display:block;max-width:100%;max-height:340px;margin:0 auto 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;padding:6px;}
+.q-text{font-size:1.05em;font-weight:600;color:#0f172a;line-height:1.6;margin-bottom:16px;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{padding:12px 18px;border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;font-size:.95em;text-align:left;background:#fff;color:#334155;transition:all .18s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:10px;}
+.opt::before{content:attr(data-letter);width:28px;height:28px;border-radius:50%;background:#f1f5f9;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-size:.8em;font-weight:700;color:#64748b;flex-shrink:0;transition:all .18s;}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#f0fdfa;transform:translateX(5px);}
+.opt:hover:not(:disabled)::before{background:var(--teal);border-color:var(--teal);color:#fff;}
+.opt.correct{border-color:var(--green);background:#f0fdf4;color:#065f46;font-weight:600;}
+.opt.correct::before{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.wrong{border-color:var(--red);background:#fef2f2;color:#7f1d1d;}
+.opt.wrong::before{background:var(--red);border-color:var(--red);color:#fff;}
+.opt:disabled{cursor:default;}
+.opt .otxt{flex:1;display:block;}
+.opt.correct .tr-o{color:#047857;}.opt.wrong .tr-o{color:#991b1b;}
+.q-feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:.88em;line-height:1.7;display:none;}
+.q-feedback.correct{background:#f0fdf4;border-left:4px solid var(--green);color:#065f46;}
+.q-feedback.wrong{background:#fef2f2;border-left:4px solid var(--red);color:#7f1d1d;}
+.tr-q,.tr-o{display:none;direction:rtl;text-align:right;}
+.tr-q{background:#fffbeb;border-right:4px solid #f59e0b;color:#78350f;padding:8px 12px;border-radius:10px 0 0 10px;margin:-6px 0 14px;font-size:.92em;line-height:1.7;font-weight:500;}
+.tr-o{color:#64748b;font-size:.88em;font-weight:400;margin-top:1px;}
+body[data-trq="1"] .tr-q{display:block;}
+body[data-tro="1"] .tr-o{display:block;}
+.tabsrow{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.tabsrow::-webkit-scrollbar{display:none;}
+.stab{padding:4px 12px;border-radius:16px;font-size:.75em;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#94a3b8;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.stab.active{background:rgba(34,211,238,.18);border-color:var(--teal-light);color:var(--teal-light);}
+.stab.warn{border-color:rgba(245,158,11,.5);color:#fcd34d;}
+.submit-wrap{max-width:860px;margin:26px auto;text-align:center;padding:0 20px;}
+.btn-submit{padding:16px 70px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.1em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;box-shadow:0 8px 30px rgba(14,116,144,.5);}
+.btn-submit:hover{transform:translateY(-3px);}
+.btn-submit.locked{opacity:.55;}
+.submit-hint{color:#94a3b8;font-size:.85em;margin-top:10px;}
+.un-panel{max-width:860px;margin:26px auto 0;padding:18px 20px;border-radius:18px;background:rgba(245,158,11,.1);border:1px solid #f59e0b;color:#fde68a;text-align:right;}
+.un-panel.flash{animation:flash .6s 2;}
+@keyframes flash{50%{background:rgba(245,158,11,.38);}}
+.un-title{font-weight:600;margin-bottom:6px;}
+.un-grp{font-size:.8em;color:#fbbf24;font-weight:700;margin:12px 0 6px;}
+.un-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.un-chip{padding:5px 12px;border-radius:14px;border:1px solid #f59e0b;background:rgba(245,158,11,.15);color:#fde68a;font-size:.85em;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.un-chip:hover{background:#f59e0b;color:#1c1203;}
+#mapOv{position:fixed;inset:0;background:rgba(5,10,25,.75);z-index:1200;display:none;align-items:flex-end;justify-content:center;}
+#mapSheet{background:#0f1f3a;border:1px solid rgba(14,116,144,.5);border-radius:20px 20px 0 0;width:100%;max-width:860px;max-height:80vh;overflow:auto;padding:20px;color:#e2e8f0;}
+.mhead{display:flex;justify-content:space-between;align-items:center;font-size:1.05em;}
+.mleg{display:flex;gap:14px;font-size:.8em;color:#94a3b8;margin:8px 0;}
+.mgrp{color:var(--teal-light);font-size:.8em;font-weight:700;margin:14px 0 8px;}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;}
+.mcell{height:42px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#cbd5e1;font-weight:700;cursor:pointer;font-family:inherit;}
+.mcell.ok{background:rgba(16,185,129,.25);border-color:#10b981;color:#6ee7b7;}
+.mcell.no{background:rgba(239,68,68,.25);border-color:#ef4444;color:#fca5a5;}
+#resultsBox{max-width:860px;margin:24px auto;padding:40px;background:rgba(255,255,255,.97);border-radius:24px;text-align:center;display:none;box-shadow:0 30px 80px rgba(0,0,0,.4);}
+#resultsBox h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:2em;margin-bottom:8px;}
+.score-ring{width:160px;height:160px;margin:20px auto;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:#e2e8f0;stroke-width:12;}
+.ring-fg{fill:none;stroke:url(#rg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-center .big{font-size:2.4em;font-weight:900;color:var(--navy);font-family:'Playfair Display',serif;}
+.score-center .small{font-size:.8em;color:#64748b;}
+.result-msg{font-size:1.05em;color:#475569;margin:10px 0 24px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+.stat-card{border-radius:16px;padding:16px 6px;}
+.stat-card.c{background:#f0fdf4;border:2px solid #10b981;}
+.stat-card.w{background:#fef2f2;border:2px solid #ef4444;}
+.stat-card.p{background:#fffbeb;border:2px solid #f59e0b;}
+.stat-card.t{background:#ecfeff;border:2px solid #22d3ee;}
+.stat-card .num{font-size:1.8em;font-weight:900;font-family:'Playfair Display',serif;}
+.stat-card.c .num{color:#10b981;}.stat-card.w .num{color:#ef4444;}.stat-card.p .num{color:#f59e0b;}.stat-card.t .num{color:#0891b2;}
+.stat-card .lbl{font-size:.8em;color:#64748b;margin-top:4px;}
+.btn-re,.btn-home,.btn-wrong{width:100%;padding:14px;border:none;border-radius:14px;font-size:1.05em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:10px;transition:all .2s;}
+.btn-re{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;}
+.btn-wrong{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;}
+.btn-home{background:#f1f5f9;color:#475569;}
+.btn-re:hover,.btn-wrong:hover{transform:translateY(-2px);}.btn-home:hover{background:#e2e8f0;}
+.review-section{text-align:left;margin-top:24px;}
+.review-section h3{color:var(--navy);font-size:1.1em;margin-bottom:14px;font-family:'Playfair Display',serif;}
+.rev-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.rf{padding:6px 14px;border-radius:16px;border:1px solid #cbd5e1;background:#fff;color:#475569;font-weight:600;font-size:.85em;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.rf.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.rev-item{padding:14px 16px;border-radius:12px;margin-bottom:10px;font-size:.88em;line-height:1.6;}
+.rev-item.wrong{background:#fef2f2;border-left:4px solid var(--red);}
+.rev-item.right{background:#f0fdf4;border-left:4px solid var(--green);}
+.rev-item .rt{font-weight:700;margin-bottom:5px;color:#1e293b;}
+.rev-item .exp{color:#64748b;font-size:.9em;margin-top:5px;}
+.rev-item .yours{color:#b91c1c;font-weight:600;}
+.rev-item .right-ans{color:#047857;font-weight:600;}
+.rev-empty{color:#64748b;text-align:center;padding:14px;}
+button:focus-visible{outline:3px solid var(--teal-light);outline-offset:2px;}
+@media(max-width:600px){.start-card{padding:28px 20px}.start-card h1{font-size:1.7em}.q-card{padding:18px 14px;margin:12px 10px}#resultsBox{padding:24px 16px}.stats-grid{grid-template-columns:repeat(2,1fr)}.sticky{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-trq="0" data-tro="0">
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+<div class="sticky" id="stickyBar" style="display:none">
+  <div class="sticky-inner">
+    <div class="pill pill-q" id="sNum">0/0</div>
+    <div class="pill pill-c" id="sC">✅ 0</div>
+    <div class="pill pill-w" id="sW">❌ 0</div>
+    <div class="pill pill-p" id="sP">📊 0%</div>
+    <div class="pill pill-t" id="sT">⏱ 0:00</div>
+    <div class="hbtns"><button class="hbtn" id="trBtn" onclick="cycleTr()" aria-label="الترجمة">🌐</button><button class="hbtn" onclick="openMap()" aria-label="خريطة الأسئلة">🗺</button><button class="hbtn" onclick="goHome(true)" aria-label="الرئيسية">🏠</button></div>
+    <div class="tabsrow" id="tabsRow"></div>
+    <div class="prog-wrap"><div class="prog-fill" id="sFill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div id="startScreen">
+  <div class="start-card">
+    <span class="cross-icon">🩺</span>
+    <h1>Biomedical Equipment Question Bank</h1>
+    <p class="subtitle">Anesthesia · Diathermy · X-ray · Ultrasound · ECG · Pulse Oximetry · Defibrillator</p>
+    <p class="by-line"><span class="by">By</span><span class="name">Heba Zaki</span></p>
+    <div id="resumeBox"></div>
+    <p class="section-label">اختر القسم</p>
+    <div class="filter-group" id="catGroup"></div>
+    <p class="section-label">خيارات الاختبار</p>
+    <div class="toggles">
+      <label class="tg"><span><strong>🔀 لخبطة ترتيب الأسئلة</strong><small>Shuffle questions (داخل كل قسم)</small></span><input type="checkbox" id="shQ"><span class="sw"></span></label>
+      <label class="tg"><span><strong>🔁 لخبطة الاختيارات</strong><small>Shuffle answer choices</small></span><input type="checkbox" id="shO"><span class="sw"></span></label>
+      <label class="tg"><span><strong>🌐 ترجمة السؤال للعربي</strong><small>Translate the question</small></span><input type="checkbox" id="trQ"><span class="sw"></span></label>
+      <label class="tg"><span><strong>🔤 ترجمة الاختيارات للعربي</strong><small>Translate the answer choices</small></span><input type="checkbox" id="trO"><span class="sw"></span></label>
+    </div>
+    <p class="start-info">عدد الأسئلة: <span id="qCount">0</span></p>
+    <button class="btn-start" onclick="startQuiz()">ابدأ الاختبار ▶</button>
+  </div>
+</div>
+
+<div id="mapOv"><div id="mapSheet"></div></div>
+
+<div id="quizWrapper">
+  <div id="cardsContainer"></div>
+  <div class="submit-wrap" id="submitWrap">
+    <div class="un-panel" id="unPanel" style="display:none"></div>
+    <button class="btn-submit" id="submitBtn" onclick="showResults()" style="margin-top:22px">عرض النتيجة ✔</button>
+    <p class="submit-hint" id="submitHint"></p>
+  </div>
+  <div id="resultsBox">
+    <h2>النتيجة النهائية</h2>
+    <div class="score-ring">
+      <svg width="160" height="160" viewBox="0 0 160 160">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0e7490"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs>
+        <circle class="ring-bg" cx="80" cy="80" r="70"/>
+        <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="70" stroke-dasharray="440" stroke-dashoffset="440"/>
+      </svg>
+      <div class="score-center"><span class="big" id="rPct">0%</span><span class="small" id="rFrac">0/0</span></div>
+    </div>
+    <p class="result-msg" id="rMsg"></p>
+    <div class="stats-grid">
+      <div class="stat-card c"><div class="num" id="rC">0</div><div class="lbl">صح</div></div>
+      <div class="stat-card w"><div class="num" id="rW">0</div><div class="lbl">غلط</div></div>
+      <div class="stat-card p"><div class="num" id="rU">0</div><div class="lbl">بدون إجابة</div></div>
+      <div class="stat-card t"><div class="num" id="rT">0:00</div><div class="lbl">الوقت</div></div>
+    </div>
+    <button class="btn-re" onclick="retryAll()">🔁 إعادة الاختبار</button>
+    <button class="btn-wrong" id="btnWrong" onclick="retryWrong()">❌ إعادة الأسئلة الغلط فقط</button>
+    <button class="btn-home" onclick="goHome(false)">🏠 الرئيسية</button>
+    <div class="review-section">
+      <h3>مراجعة الإجابات</h3>
+      <div class="rev-filters" id="revFilters"></div>
+      <div id="revList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== QUESTIONS (ALL) ===================== */
+const ALL=[];const _cnt={};
+function add(cat,q,opts,c,exp){_cnt[cat]=(_cnt[cat]||0)+1;ALL.push({cat:cat,n:_cnt[cat],q:q,opts:opts,c:c,exp:exp});}
+const M=(q,o,c,e)=>add("mcq",q,o,c,e);
+const T=(q,c,e)=>add("tf",q,["True","False"],c,e);
+const X=(q,o,c,e)=>add("match",q,o,c,e);
+
+/* ---------- File 1: Question bank 2 (MCQ 1-13) ---------- */
+M("All of them are function of Anesthesia Machine except:",["Provides O2","mixes anesthetic gases and vapors","Organize heart pump","Enables patient ventilation"],2,"الـ Anesthesia Machine بتوفّر O2 وبتخلط الغازات والـ vapors وبتساعد في تهوية المريض (ventilation)، لكنها مش بتنظّم ضخ القلب (heart pump).");
+M("Gas source- compressed oxygen :",["Contraction of the heart","Provides for the oxygen requirements","Life support equipment","None of the above"],1,"الـ compressed oxygen هو مصدر الغاز اللي بيوفّر احتياجات الـ oxygen للمريض.");
+M("Cylinder sizes are designated according to letters, which one is common:",["size M","size V","size B","size E"],3,"الحجم الشائع للأسطوانات (cylinders) في الـ anesthesia machine هو size E.");
+M("Oxygen in the high-pressure tank at up to",["2200 psi","50psi","4000 psi","None of the above"],0,"الـ oxygen في الـ high-pressure tank بيكون ضغطه لحد حوالي 2200 psi.");
+M("In the anesthetic machine, the pressure is lowered by a regulator to provide a safe operating pressure:",["10/20 psi","45/50psi","200/300 psi","1000/2000psi"],1,"الـ regulator بيخفّض الضغط العالي لضغط تشغيل آمن حوالي 45/50 psi.");
+M("……….allows anesthetist to provide measured amount of oxygen to the patient",["Manometer","Pulse oximeter","Diathermy","Flowmeter"],3,"الـ Flowmeter هو اللي بيسمح للـ anesthetist بإعطاء كمية محددة (measured amount) من الـ oxygen للمريض.");
+M("Flow rates are expressed in",["liter/second","liter/minute","liter/hour","none of the above"],1,"معدلات التدفق (flow rates) بتتقاس باللتر في الدقيقة (liter/minute).");
+M("This supplies O2 in an emergency directly from the high pressure circuit and it is pure O2.",["Flowmeter","vaporizer","O2 flush","all of them"],2,"الـ O2 flush بيدّي pure O2 في الطوارئ مباشرة من الـ high pressure circuit.");
+M("…………..is designed to convert liquid anesthetic to vapor and to add a controlled amount of vapor to the carrier gas flowing through the machine.",["Flowmeter","vaporizer","O2 flush","all of them"],1,"الـ vaporizer بيحوّل الـ liquid anesthetic إلى vapor ويضيف كمية متحكّم فيها للـ carrier gas.");
+M("Devices intended for surgical cutting and for controlling bleeding by causing coagulation.",["ECG","Anestheia","Pluse oximetry","Diathermy"],3,"الـ Diathermy أجهزة للقطع الجراحي (cutting) ولوقف النزيف عن طريق الـ coagulation.");
+M("Which one is not a component of Diathermy:",["Generator","Active electrode","patient return electrode","Transistor"],3,"مكونات الـ Diathermy هي الـ Generator والـ Active electrode والـ patient return electrode، أما الـ Transistor فمش من مكوناته.");
+M("In the figure below, the waveform respectively:",["Coagulation,cutting","cutting,coagulation","None of the above","cutting,cutting"],1,"الشكل فيه موجتين: الأولى موجة متصلة متذبذبة (cutting) والثانية نبضات متقطعة (coagulation)، فالترتيب cutting ثم coagulation.");
+M("If there is partial detachment:",["Thermal injury, often a burn happened.","No thing happened","Electrode can become “active”","a&c"],3,"عند الانفصال الجزئي للـ electrode بيحصل thermal injury (غالبًا burn) والـ electrode ممكن يبقى “active”، يعني a و c.");
+
+/* ---------- File 1: True or false (10) ---------- */
+T("The vaporizer is graduated in percent concentrations.",0,"الـ vaporizer مدرّج بنسب التركيز المئوية (percent concentrations)، فالعبارة صح.");
+T("If the oxygen flow is turned off, anesthetic is delivered to the patient any more.",1,"لو الـ oxygen flow اتقفل مفيش anesthetic بيوصل للمريض، فالعبارة غلط.");
+T("In rebreathing circuit, gases exhaled by the patient travel through the expiratory hose and enter the carbon dioxide canister.",0,"في الـ rebreathing circuit الغازات المزفورة بتعدّي على الـ expiratory hose وتدخل الـ carbon dioxide canister، فالعبارة صح.");
+T("In rebreathing circuit expired oxygen and anesthetic vapor are re-circulated and reused.",0,"في الـ rebreathing circuit بيتم إعادة تدوير الـ oxygen والـ anesthetic vapor المزفورين واستخدامهم تاني.");
+T("The non-rebreathing circuit, exhaled gases doesn’t pass through another hose and may enter a reservoir bag.",1,"في الـ non-rebreathing circuit الغازات المزفورة بتعدّي من خلال hose آخر ومش بتدخل reservoir bag، فالعبارة غلط.");
+T("The non-rebreathing circuit higher waste of both carrier gas and anesthetic results in increased cost.",0,"الـ non-rebreathing circuit فيه هدر أعلى للـ carrier gas والـ anesthetic، وده بيزوّد التكلفة.");
+T("Electrcautery passing electrical current through tissues.",1,"الـ Electrocautery بيستخدم الكهرباء لتسخين عنصر (hot wire) مش بتمرير التيار في الأنسجة، فالعبارة غلط.");
+T("Electrosurgery using current to heat an element which applied to tissues.",1,"الـ Electrosurgery بيمرّر التيار نفسه خلال الأنسجة لتسخينها، مش لتسخين عنصر، فالعبارة غلط.");
+T("The ESU converts electrical energy drawn from the mains supply to a high frequency current.",0,"الـ ESU بيحوّل الطاقة الكهربائية من الـ mains supply إلى high frequency current.");
+T("Direct Coupling Occurs when the active electrode touches another metal instrument.",0,"الـ Direct Coupling بيحصل لما الـ active electrode يلمس أداة معدنية تانية.");
+
+/* ---------- File 1: unnumbered MCQ (5) ---------- */
+M("-………. Equipment used during surgeries and other medical treatments to help patients recover.",["Laboratory","Research","Diagnostics","Therapeutic"],3,"الـ Therapeutic Equipment بتُستخدم أثناء العمليات والعلاجات الطبية لمساعدة المرضى على التعافي.");
+M("Deoxygenated hemoglobin ……. more red light and allows more infrared light to …… through.",["pass&absorb","pass&prevent","absorb&pass","prevent&absorb"],2,"الـ Deoxygenated hemoglobin بيمتص (absorb) red light أكتر ويسمح لـ infrared light أكتر بأنه يعدّي (pass).");
+M("The contraction in the heart is collected by the:",["(SA) node","(AV) node","heart fiber","atria"],0,"انقباض القلب بيبدأ من الـ sino atrial (SA) node.");
+M("………… is the filament that causes thermionic emission.",["Cathode","Collimator","Grid","Anode"],0,"الـ Cathode هو الـ filament اللي بيسبّب الـ thermionic emission.");
+M("…... can pull out muscus,saliva,other fluids for cleaning the airway for easy breathing.",["pulse oximetry","Suction machine","x-ray","Ultrsound"],1,"الـ Suction machine بتسحب المخاط واللعاب وسوائل تانية لتنظيف الـ airway وتسهيل التنفس.");
+
+/* ---------- File 2: X-ray bank MCQ 1-20 ---------- */
+M("Which of the following is the oldest and most common form of medical imaging?",["Computed Tomography (CT)","X-ray","Magnetic Resonance Imaging (MRI)","Ultrasound"],1,"الـ X-ray هو أقدم وأشهر أشكال الـ medical imaging.");
+M("When the X-ray beam passes through the body and falls on the film or a special plate, it casts:",["A three-dimensional image","Bright light","A type of shadow","A magnetic signal"],2,"الـ X-ray beam لما يعدّي من الجسم ويقع على الـ film بيعمل نوع من الظل (shadow).");
+M("How do dense tissues like bone appear on an X-ray film?",["Darker","White","Transparent","Gray"],1,"الأنسجة الكثيفة (dense) زي الـ bone بتمتص أغلب الأشعة فبتظهر white على الـ film.");
+M("What is the purpose of using a 'Contrast Agent' in an X-ray examination?",["To reduce the amount of radiation reaching the patient","To cool the X-ray tube","To anesthetize the patient","To highlight parts of the body and make them appear clearer"],3,"الـ Contrast Agent بيبرّز أجزاء من الجسم ويخليها تظهر أوضح.");
+M("Which of the following conditions is commonly diagnosed or monitored using an X-ray?",["Brittle hair and nails","Chronic high blood pressure","Artery blockages","Chemical changes in the blood"],2,"الـ X-ray (مع الـ contrast) بيُستخدم لتشخيص أو متابعة انسدادات الشرايين (Artery blockages).");
+M("Which of the following is NOT listed among the diagnostic uses of X-rays in the content?",["Abdominal pain","Chemical reactions in cells","Bone fractures","Cancer"],1,"استخدامات الـ X-ray التشخيصية تشمل Abdominal pain وBone fractures وCancer، لكن مش التفاعلات الكيميائية في الخلايا.");
+M("What constitutes the 'heart' of the X-ray machine and sits inside a glass vacuum tube?",["High Frequency Generator","A pair of electrodes (Cathode and Anode)","Collimator","Oil cooling system"],1,"قلب جهاز الـ X-ray هو زوج الـ electrodes (Cathode وAnode) جوه الـ glass vacuum tube.");
+M("What is the function of the Cathode in an X-ray tube?",["Receiving X-rays","Directing the X-ray beam","It is a heated filament that releases electrons (thermionic emission)","Absorbing excess electron energy"],2,"الـ Cathode عبارة عن heated filament بيطلّق الإلكترونات (thermionic emission).");
+M("What material is the positively charged flat disc (Anode) made of?",["Lead","Copper","Tungsten","Glass"],2,"الـ Anode قرص مسطح موجب الشحنة مصنوع من الـ Tungsten.");
+M("What happens when a fast-moving electron strikes a tungsten atom in the X-ray tube?",["The tungsten atom completely disintegrates","An electron is ejected from one of the atom's lower orbits","The electron's energy is converted only into heat","The charge of the atom's nucleus changes"],1,"الإلكترون السريع بيطرد إلكترون من أحد المدارات الأقل (lower orbits) في ذرة الـ tungsten.");
+M("How is a high-energy X-ray photon released?",["By the vibration of the tungsten atom's nucleus","When an electron in a higher orbit leaves the lower energy level","By the transition of an electron from a higher orbit to a lower orbit in the atom","By the fast electron hitting the tube envelope"],2,"الـ X-ray photon بيتحرر لما إلكترون ينتقل من مدار أعلى إلى مدار أقل في الذرة.");
+M("From the preparation instructions for an X-ray exam, the patient is required to wear a hospital gown and:",["Eat a high-fat meal","Perform light exercises","Remove all jewelry and metal objects","Drink large amounts of cold water"],2,"المريض بيلبس hospital gown ويشيل كل المجوهرات والأجسام المعدنية.");
+M("The contrast agent can be administered to the patient using all the following methods EXCEPT:",["Oral administration","As an enema","Inhalation","Via a catheter (thin tube)"],2,"الـ contrast agent بيتدّي عن طريق الفم أو enema أو catheter، لكن مش بالـ Inhalation.");
+M("Which main component of the X-ray machine allows the radiographer to control the current and voltage of the X-ray tube to adjust quantity and quality?",["High Frequency Generator","X-ray Tube","Grid","Operating Console"],3,"الـ Operating Console بيسمح للـ radiographer بالتحكم في الـ current والـ voltage لضبط كمية وجودة الأشعة.");
+M("What is the unit of measurement for 'Radiation Quantity'?",["Kilovolt Peak (kVp)","Milliampere (mA)","Milli-Roentgen (mR) or mR/mAs","Second (s)"],2,"كمية الإشعاع (Radiation Quantity) بتتقاس بـ Milli-Roentgen (mR) أو mR/mAs.");
+M("Why is the 'High Frequency Generator' preferred in X-ray machines?",["Because it operates in three phases and gives greater voltage ripple","Because it only allows control of exposure time","Because it operates in a single phase and gives less voltage ripple","Because it is designed to be static and large in size"],2,"الـ High Frequency Generator بيشتغل single phase وبيدّي voltage ripple أقل.");
+M("Which of the following parts is considered an internal component of the X-ray tube?",["Cathode","Protective Housing","Tube Support","Glass or Metal Envelope"],0,"الـ Cathode من الأجزاء الداخلية (internal) للـ X-ray tube.");
+M("What is the function of the 'Collimator'?",["Storing energy to power the tube","Collecting scattered X-rays","Minimizing the field of view and avoiding unnecessary exposure using lead plates","Displaying patient data"],2,"الـ Collimator بيقلّل الـ field of view ويتجنب التعرض غير الضروري باستخدام لوحات lead.");
+M("What is the material of the 'Grid' strips, and what is its primary function?",["Glass, used to increase contrast","Steel, used to absorb electrons","Lead strips, used to eliminate scattered radiation (Scattered Radiation)","Tungsten, used to generate X-rays"],2,"الـ Grid شرائح lead وظيفتها إزالة الإشعاع المتناثر (scattered radiation).");
+M("How is the shadow formed on the Film to create the X-ray image?",["The film stays completely black when X-rays interact with it","The film turns black where X-rays interact with it and stays white where they are absorbed","The film turns white when X-rays interact with it","The image is magnetically encoded on the film"],1,"الـ film بيسوّد في الأماكن اللي الأشعة بتتفاعل معاها، وبيفضل أبيض حيث الأشعة بتتمتص.");
+
+/* ---------- File 2: True or False 21-25 ---------- */
+T("Radiation quantity is expressed in Milli-Roentgen (mR) or mR/mAs.",0,"كمية الإشعاع بتتقاس بـ Milli-Roentgen (mR) أو mR/mAs، فالعبارة صح.");
+T("Soft tissues, like muscles, appear white on the film because they block most of the radiation.",1,"الأنسجة الرخوة (soft tissues) بتسمح بمرور أغلب الأشعة، والـ bone هو اللي بيظهر white، فالعبارة غلط.");
+T("The examination room may be kept cool to keep the equipment from overheating.",0,"غرفة الفحص ممكن تتبرّد لمنع سخونة الجهاز (overheating)، فالعبارة صح.");
+T("The Anode is the filament that causes thermionic emission.",1,"الـ filament اللي بيسبّب الـ thermionic emission هو الـ Cathode مش الـ Anode، فالعبارة غلط.");
+T("The Grid is placed directly before the patient and works to minimize the field of view.",1,"الـ Grid بيتحط بعد المريض ووظيفته إزالة الـ scattered radiation، أما تقليل الـ field of view فهو وظيفة الـ Collimator، فالعبارة غلط.");
+
+/* ---------- File 2: Fill in the blank 1-5 ---------- */
+X("The X-ray tube maintains a ______ inside its glass or metal envelope to ensure the X-rays are produced isotropically (uniformly in all directions).",["vacuum","high pressure","gas","liquid"],0,"الـ X-ray tube بيحافظ على vacuum جوه الـ envelope عشان الأشعة تتولد بشكل متساوي في كل الاتجاهات.");
+X("The Anode is a flat disc made of ______ which is positively charged and draws the electrons across the tube from the cathode.",["tungsten","aluminum","lead","copper"],0,"الـ Anode قرص مسطح من الـ tungsten موجب الشحنة وبيجذب الإلكترونات من الـ cathode.");
+X("The process by which the heated filament in the cathode releases electrons is called ______ emission.",["thermionic","photoelectric","magnetic","ultrasonic"],0,"تحرير الإلكترونات من الـ filament المسخّن اسمه thermionic emission.");
+X("The ______ is the device placed right after the patient, made up of lead strips, used to eliminate scattered radiation before it reaches the film.",["Grid","Collimator","Cathode","Anode"],0,"الـ Grid بيتحط بعد المريض ومكوّن من lead strips لإزالة الـ scattered radiation قبل وصولها للـ film.");
+X("Dense tissue, such as ______, blocks most of the X-ray radiation and appears white on the film.",["bone","muscle","fat","air"],0,"الأنسجة الكثيفة زي الـ bone بتحجب أغلب الأشعة وبتظهر white على الـ film.");
+
+/* ---------- File 2: MCQ 1-46 ---------- */
+M("…………… is the process of recording the electrical activity of the heart over a period of time using electrodes placed on the skin.",["Electroencephalograph","Electromyograph","Electroretinograph","Electrocardiograph"],3,"الـ Electrocardiograph بيسجّل النشاط الكهربائي للقلب عبر electrodes على الجلد.");
+M("……………is a medical imaging technique that uses high frequency sound waves and their echoes.",["Ultrasound","X-Ray","Angio","MRI"],0,"الـ Ultrasound تقنية تصوير بتستخدم الموجات الصوتية عالية التردد وأصداءها (echoes).");
+M("Ultrasound Parts include all the following except",["Transducer probe Central","processing unit (CPU)","Transducer pulse controls","X-ray tube"],3,"أجزاء الـ Ultrasound هي الـ Transducer probe والـ CPU والـ pulse controls، أما الـ X-ray tube فتخص جهاز الـ X-ray.");
+M("The electrical signal passes between the atria and ventricles through a group of cells called the …………………….",["(SA) node","(AV) node","heart fiber","atria"],1,"الإشارة الكهربائية بتنتقل بين الـ atria والـ ventricles عبر الـ atrioventricular (AV) node.");
+M("The transducer probe makes the sound waves and receives the echoes. It generates and receives sound waves using a principle called the",["Piezo resistive","Piezo electric","Piezo magnetic","Piezo electronic"],1,"الـ transducer بيولّد ويستقبل الموجات الصوتية بمبدأ الـ Piezo electric.");
+M("…………………….is a conductive pad in contact with the body that makes an electrical circuit with the ECG.",["rubber","Earth","Electrode","Strap"],2,"الـ Electrode هو الوسادة الموصلة (conductive pad) اللي بتلمس الجسم وتكوّن دائرة كهربائية مع الـ ECG.");
+M("Ultrasound can be very useful in all of the following except",["Obstetrics and Gynecology","Cardiology","bone fracture","Urology"],2,"الـ Ultrasound مفيد في الـ Obstetrics وCardiology وUrology، لكن مش في كسور العظام (bone fracture).");
+M("The most common electrode used for an ECG machine is the …………….electrode because it is stable when exposed to biological tissue.",["Fe FeCl","Na NaCl","Si SiCl","Ag AgCl"],3,"الـ electrode الأشهر هو silver/silver chloride (Ag AgCl) لأنه مستقر مع الأنسجة الحيوية.");
+M("Using A-mode, a single transducer scans a line through the body to detect only",["2D view","3D view","4D view","Depth"],3,"في الـ A-mode بيمسح الـ transducer خط واحد ويكشف الـ Depth (العمق) فقط.");
+M("Electrocardiographs record small voltages of about……………………that appear on the skin as a result of cardiac activity.",["(1 mV)","(1 V )","(1 kV )","(10 V)"],0,"الـ ECG بيسجّل جهود صغيرة حوالي 1 mV على الجلد نتيجة نشاط القلب.");
+M("All of that are types of ultrasound probes except",["Linear","convex","concave","phased array"],2,"أنواع الـ probes: Linear وconvex وphased array، لكن مفيش probe اسمه concave.");
+M("The leads used in an ECG machine can be divided into all of the following except",["Limb leads","augmented limb leads","chest Leads","head lead"],3,"الـ leads بتنقسم إلى Limb وaugmented limb وchest leads، ومفيش head lead.");
+M("Ultrasound frequencies in diagnostic radiology range from",["(2-15 HZ)","(2-15 MHZ)","(2-15 KHZ)","(20-30 MHZ )"],1,"ترددات الـ Ultrasound التشخيصية من 2 إلى 15 MHz.");
+M("The ECG has a total of …………………….",["(10 –lead).","(12 –lead).","(4 -lead.)","(7 –lead)."],1,"الـ ECG فيه إجمالي 12-lead.");
+M("X- ray exams can be used to view, monitor, or diagnose",["bone fractures","cancer","abdominal pain","All"],3,"الـ X-ray بيُستخدم في كل الحالات المذكورة (All): bone fractures وcancer وabdominal pain.");
+M("When an ECG machine is poorly grounded or not equipped to filter out this interference, you can get a thick looking ECG line",["AC interference","Muscle Tremor","Motion artifact","Other bio signal noise"],0,"ضعف الـ grounding أو غياب الفلترة بيسبّب AC interference وخط ECG سميك.");
+M("X-ray Tube has a positive component called",["Cathode","Grid","Collimator","Anode"],3,"الجزء الموجب في الـ X-ray tube هو الـ Anode.");
+M("……………………………is a noninvasive method for monitoring a person's oxygen saturation .",["ESU","EEG","ECG","SPO2"],3,"الـ SPO2 (pulse oximetry) طريقة غير جراحية لمراقبة تشبّع الأكسجين.");
+M("suction machine components arranged from the direction of the patient",["Bacterial filter - Motor - Bottle","Bottle - Bacterial filter -motor","Bacterial filter - bottle - Motor","Bottle -Motor - Bacterial filter"],1,"الترتيب من ناحية المريض: Bottle ثم Bacterial filter ثم motor.");
+M("Pulse oximetry tells you ……………………………,………………",["ERG","EMG","Pulse rate","ECG"],2,"الـ Pulse oximetry بيبيّن الـ SPO2 والـ Pulse rate.");
+M("……….. is more dense than the soft tissues, allows few of the X-rays to pass through and appears white on the X-ray.",["Bone","kidney","liver","blood"],0,"الـ Bone أكثف من الأنسجة الرخوة ويسمح بمرور أشعة قليلة فبيظهر white.");
+M("--………………………. hemoglobin absorbs more red light and allows more infrared light to pass through",["Oxygenated","Deoxygenated","All of the above","No of the above"],1,"الـ Deoxygenated hemoglobin بيمتص red light أكتر ويسمح بمرور infrared light أكتر.");
+M("One of these isn’t a Defibrillator electrode :",["Spoon type","Paddle type","Pad type","Bulb type"],3,"الـ electrode الوحيد اللي مش من أنواع الـ Defibrillator هو الـ Bulb type.");
+M("Oximetry Probe Placement at all of the following except",["Finger","Earlobe","Heel (neonates)","Head"],3,"الـ probe بيتحط على الـ Finger أو الـ Earlobe أو الـ Heel (للرضع) لكن مش على الـ Head.");
+M("……..is a very fast, irregular heart rhythm in the lower heart chambers (ventricles).:",["Cardiac dysrhythmia","Ventricular Fibrillation","Atrial Fibrillation","None of the above"],1,"الـ Ventricular Fibrillation هو إيقاع قلب سريع جدًا وغير منتظم في الـ ventricles.");
+M("All are Function of Anesthesia Machine except",["Provides O2,","Accurately mixes anesthetic gases and vapors,","Enables patient ventilation","Measuring blood glucose"],3,"الـ Anesthesia Machine مش بتقيس الـ blood glucose.");
+M("The voltage applied across an X-rays tube is nearly",["10 V","100 V","100k V","10 M V"],2,"الجهد المطبّق على الـ X-ray tube تقريبًا 100 kV.");
+M("Anesthesia Machine can gives 35-70 L/min of flow with a pressure of 45-60 PSIG of only oxygen by pressing .............",["O2 Flush","Vaporizer","APL","safety knop"],0,"ضغط الـ O2 Flush بيدّي تدفق 35-70 L/min من الـ oxygen فقط.");
+M("....................is the device uses an adjustable needle valve to deliver the desired flow of oxygen in ml or liters per minute to the patient breathing circuit,",["O2 Flush","Vaporizer","APL","O2 flowmeter"],3,"الـ O2 flowmeter بيستخدم needle valve قابل للضبط لتوصيل التدفق المطلوب من الـ oxygen.");
+M(".................. absorption Carbon dioxide from the patient breathing circuit in anesthesia Machine",["soda lime","Vaporizer","APL","O2 flowmeter"],0,"الـ soda lime بيمتص الـ Carbon dioxide من الـ breathing circuit.");
+M("In anesthesia Machine excess gas is discharged through the .................",["soda lime","Vaporizer","APL valve","O2 flowmeter"],2,"الغاز الزائد بيتصرّف من خلال الـ APL valve.");
+M("All of the following medical gases used in anesthesia Machine except",["oxygen","nitrous oxide","medical air","carbon dioxide"],3,"الغازات المستخدمة: oxygen وnitrous oxide وmedical air، لكن مش carbon dioxide.");
+M("Piped oxygen is supplied at a pressure of about ........ at the terminal end.",["4-5 Bar","14-15 Bar","120 Bar","1-2 Bar"],0,"الـ piped oxygen بيوصل بضغط حوالي 4-5 Bar عند الـ terminal end.");
+M(".............deliver fresh gas from a compressed gas source during each inspiration, and discharge all exhaled gas into the room",["Anesthesia","Ventilators","Vaporizer","Oximetry"],1,"الـ Ventilators بتدّي fresh gas من مصدر مضغوط مع كل شهيق وتصرّف الزفير في الغرفة.");
+M("……….. use of electricity to heat an object that is then used to burn a specific site e.g. a hot wire",["Electrocautery","Ventilator","Anesthesia","Electrosurgery"],0,"الـ Electrocautery بيستخدم الكهرباء لتسخين جسم (زي hot wire) يُستخدم لحرق موضع معين.");
+M("……….. the electrical current heats the tissue. The current must pass through the tissue to produce the desired effect",["Electrocautery","Ventilators","Anesthesia","Electrosurgery"],3,"في الـ Electrosurgery التيار نفسه بيمرّ في الأنسجة ويسخّنها لإحداث التأثير المطلوب.");
+M("……divide tissue with electric sparks that focus intense heat at surgical site By sparking we achieve maximum current concentration",["Cutting","Fulguration","Desiccation","Welding"],0,"الـ Cutting بيقسّم الأنسجة بشرارات كهربائية تركّز حرارة شديدة في موضع الجراحة.");
+M("In electrosurgery, an electrode that collects the current used to operate on the patient and returns it to a current generator called ……..",["Patient Return Electrode","Patient Active Electrode","power cable","Bipolar Cable"],0,"الـ Patient Return Electrode بيجمّع التيار ويرجّعه للـ current generator.");
+M("ECG, EEG, X-ray machines, CT, MRI machines are types of ……Equipment",["Therapeutic","Diagnostics","Research","Life support"],1,"الـ ECG وEEG وX-ray وCT وMRI من الـ Diagnostics Equipment.");
+M("Endoscopes, machines are types of",["Therapeutic Equipment only","Diagnostics Equipment only","Diagnostics & Therapeutic Equipment","Life support Equipment"],2,"الـ Endoscopes تُستخدم للتشخيص والعلاج معًا (Diagnostics & Therapeutic).");
+M("All are types of laboratory equipment except",["sample separation","Microscopy","Hematology","X-ray"],3,"أنواع الـ laboratory equipment: sample separation وMicroscopy وHematology، لكن X-ray لأ.");
+M("The upper two chambers of the heart are Called…......",["Atria","Ventricles","heart valve","Atria and Ventricle"],0,"الحجرتان العلويتان للقلب هما الـ Atria.");
+M("The lower two chambers are called……..…….. .",["Atria","Ventricles","heart valve","Atria and Ventricle"],1,"الحجرتان السفليتان هما الـ Ventricles.");
+M("Red light is in the ................. wavelength light band.",["660 nm","900-940nm","200 nm","1200 nm"],0,"الـ Red light في نطاق الطول الموجي 660 nm.");
+M("Infrared light is in the ................. wavelength",["660 nm","900-940nm","200 nm","1200 nm"],1,"الـ Infrared light في نطاق 900-940 nm.");
+M("….allows anesthetist to provide measured amount of oxygen to the patient",["Manometer","Diathermy","Pulse oximeter","Flowmeter"],3,"الـ Flowmeter بيسمح للـ anesthetist بإعطاء كمية محددة من الـ oxygen للمريض.");
+
+/* ---------- File 2: Essay answers ---------- */
+const US_W1="The probe transmits high-frequency sound waves into the body. Some waves are reflected back as echoes. The probe receives the reflected waves. The CPU processes the signals and displays a 2D image.";
+const US_W1b=["The probe emits X-ray radiation through the body. The film records the absorbed rays. The CPU develops the film into a 2D image.","The probe produces a magnetic field that excites hydrogen atoms. The CPU converts the radio signals into a 2D image.","The probe records electrical signals from the heart. The CPU filters the signals and prints them as a waveform."];
+const US_W2="3D Ultrasound: Combines several 2D images using specialized software to produce 3D images. Doppler Ultrasound: Measures changes in echo frequency to calculate the speed of moving objects, mainly blood flow.";
+const US_W2b=["3D Ultrasound: Measures changes in echo frequency to calculate the speed of moving objects. Doppler Ultrasound: Combines several 2D images using specialized software to produce 3D images.","3D Ultrasound: Uses X-ray radiation to build volumes. Doppler Ultrasound: Measures changes in magnetic field strength to calculate blood flow.","3D Ultrasound: Records the electrical activity of the heart. Doppler Ultrasound: Measures oxygen saturation using red and infrared light."];
+X("Write short notes on the working methodology of an ultrasound machine.",[US_W1].concat(US_W1b),0,"الـ probe بيرسل موجات صوتية عالية التردد، ترجع منها أصداء (echoes) يستقبلها الـ probe، والـ CPU بيعالج الإشارات ويعرض صورة 2D.");
+X("Differentiate between 3D Ultrasound and Doppler Ultrasound.",[US_W2].concat(US_W2b),0,"الـ 3D Ultrasound بيدمج عدة صور 2D بـ specialized software لعمل صورة 3D، أما الـ Doppler فبيقيس تغيّر تردد الـ echo لحساب سرعة الأجسام المتحركة خصوصًا تدفق الدم.");
+
+/* ---------- File 3: Defibrillator bank (20) ---------- */
+M("What does AED stand for?",["Automated External Device","Automated External Defibrillator","Automated Emergency Device","Automated Emergency Defibrillator"],1,"الـ AED اختصار Automated External Defibrillator.");
+M("What is the primary function of an AED?",["To monitor vital signs","To analyze heart rhythm and deliver shocks","To provide medication","To perform CPR"],1,"وظيفة الـ AED الأساسية تحليل إيقاع القلب (heart rhythm) وإعطاء صدمات (shocks).");
+M("What happens to the Status Indicator during a self-test?",["It stays green","It turns red","It flashes blue","It turns yellow"],1,"حسب إجابة الملف: الـ Status Indicator بيتحوّل إلى red أثناء الـ self-test.");
+M("What energy level is recommended for the first shock given to adults?",["100 joules","200 joules","300 joules","400 joules"],1,"الطاقة الموصى بها للصدمة الأولى للبالغين هي 200 joules.");
+M("Which type of defibrillator requires clinical expertise to operate?",["Automatic","External","Manual","Internal"],2,"الـ Manual defibrillator محتاج خبرة إكلينيكية (clinical expertise) لتشغيله.");
+M("What is ventricular fibrillation?",["A normal heart rhythm","A very fast, irregular heart rhythm","Slow heartbeats","Steady heartbeats"],1,"الـ ventricular fibrillation هو إيقاع قلب سريع جدًا وغير منتظم.");
+M("How does a defibrillator help during ventricular fibrillation?",["By monitoring heart rate","By applying a high energy shock","By pacing the heart","By administering medication"],1,"الـ defibrillator بيطبّق صدمة عالية الطاقة (high energy shock).");
+M("What type of defibrillator is implanted inside the body?",["External Defibrillator","Manual Defibrillator","Internal Defibrillator","Automatic Defibrillator"],2,"الـ Internal Defibrillator هو اللي بيتزرع داخل الجسم.");
+M("What is the maximum energy delivered by a biphasic defibrillator?",["100 joules","200 joules","300 joules","360 joules"],1,"حسب إجابة الملف: أقصى طاقة للـ biphasic defibrillator هي 200 joules.");
+M("What is the purpose of the capacitor in a defibrillator?",["To store electrical energy","To monitor heart rhythm","To administer shocks","To provide power supply"],0,"الـ capacitor بيخزّن الطاقة الكهربائية.");
+M("What is the correct placement for electrodes in an anterior-posterior position?",["Both on the front of the chest","One on the front and one on the back","Both on the sides","One on the neck and one on the chest"],1,"في الـ anterior-posterior واحد قدّام وواحد ورا.");
+M("What should be checked daily for AED maintenance?",["Battery life only","Status Indicator and equipment","Expiration dates only","External appearance only"],1,"بيتفحص يوميًا الـ Status Indicator والـ equipment.");
+M("What happens if a defibrillator's self-test is unsuccessful?",["It continues to operate","The indicator stays green","The indicator turns red","The device shuts down"],2,"لو الـ self-test فشل بيتحوّل الـ indicator إلى red.");
+M("What condition does atrial fibrillation represent?",["Irregular rhythm in the ventricles","Irregular rhythm in the atria","Steady heartbeats","No heartbeats"],1,"الـ atrial fibrillation هو إيقاع غير منتظم في الـ atria.");
+M("What is the role of inductors in a defibrillator?",["To provide energy storage","To prolong current flow","To analyze heart rhythm","To administer shocks"],1,"الـ inductors بتطوّل زمن مرور التيار (prolong current flow).");
+M("What is the appropriate gel usage for defibrillator paddles?",["No gel is needed","Too little gel increases burn risk","Too much gel is always better","Gel can be replaced with water"],1,"استخدام gel قليل جدًا بيزوّد خطر الـ burn.");
+M("What is the impact of time on survival rates after cardiac arrest?",["No impact","After 8 minutes, neurological damage begins","After 20 minutes, survival is guaranteed","Time does not affect survival rates"],1,"بعد 8 دقايق يبدأ الضرر العصبي (neurological damage).");
+M("Which type of defibrillator is small and guides the operator through voice prompts?",["Internal","Manual","Automatic","External"],2,"الـ Automatic defibrillator صغير ويوجّه المشغّل بـ voice prompts.");
+M("what is a key component of an implantable cardioverter defibrillator (ICD)?",["It provides continuous monitoring","It only delivers shocks, never pacing","It is only used for emergencies","It is not programmable"],0,"الـ ICD بيوفّر continuous monitoring.");
+M("What is the function of the defibrillator paddles?",["To monitor blood pressure","To deliver electrical shocks to the heart","To provide medication","To perform CPR"],1,"الـ paddles بتوصّل الصدمات الكهربائية للقلب.");
+
+/* ---------- File 4: Ultrasound bank MCQ (10) ---------- */
+M("Ultrasound imaging depends mainly on:",["High-frequency sound waves and their echoes.","X-ray radiation passing through the body.","Magnetic fields produced by body tissues.","Electrical signals generated by the heart."],0,"الـ Ultrasound بيعتمد على الموجات الصوتية عالية التردد وأصداءها.");
+M("The average propagation velocity of ultrasound in soft tissue is approximately:",["330 m/s","1480 m/s","1540 m/s","4080 m/s"],2,"متوسط سرعة الـ ultrasound في الأنسجة الرخوة حوالي 1540 m/s.");
+M("When an electrical current is applied to the piezoelectric crystals inside the transducer probe, they:",["Produce magnetic fields.","Change shape rapidly and generate sound waves.","Store the ultrasound images.","Display the processed data."],1,"الـ piezoelectric crystals بتغيّر شكلها بسرعة وتولّد موجات صوتية.");
+M("Which component is responsible for processing the received electrical signals and performing the necessary calculations?",["Display","Printer","Keyboard/Cursor","Central Processing Unit (CPU)"],3,"الـ CPU هو المسؤول عن معالجة الإشارات وإجراء الحسابات.");
+M("The transducer pulse controls are used to adjust:",["Image storage and printing.","Amplitude, frequency, and duration of ultrasound pulses.","The temperature of body tissues.","The speed of blood flow directly."],1,"الـ pulse controls بتضبط الـ amplitude والـ frequency والـ duration للنبضات.");
+M("Which component allows the operator to add notes and take measurements from the displayed image?",["Disk storage device","Keyboard/Cursor","Transducer probe","Printer"],1,"الـ Keyboard/Cursor بيسمح بإضافة ملاحظات وأخذ قياسات من الصورة.");
+M("Three-dimensional ultrasound images are produced by:",["Increasing the frequency of the ultrasound waves only.","Combining several two-dimensional images using specialized software.","Measuring the temperature of body tissues.","Using reflected waves without computer processing."],1,"صور الـ 3D بتتكوّن من دمج عدة صور 2D بـ specialized software.");
+M("In Doppler ultrasound, when an object moves toward the probe, the frequency of the reflected echoes generally:",["Increases.","Decreases.","Remains constant.","Disappears."],0,"لما الجسم يتحرك ناحية الـ probe تزيد تردد الـ echoes (Doppler effect).");
+M("Which material is commonly used in medical ultrasound transducers",["Copper","Aluminum","Lead Zirconate Titanate (PZT)","Stainless steel"],2,"المادة الشائعة هي Lead Zirconate Titanate (PZT).");
+M("Which of the following is considered a possible biological effect of ultrasound?",["Ionizing radiation production.","Cavitation and local temperature increase.","Complete prevention of tissue heating.","Permanent elimination of gas bubbles."],1,"من التأثيرات البيولوجية المحتملة الـ cavitation وارتفاع الحرارة الموضعي.");
+
+/* ---------- File 4: Essay (2) ---------- */
+X("Explain the working methodology of an ultrasound machine, starting from transmitting sound waves into the body until displaying the final image.",[US_W1].concat(US_W1b),0,"الـ probe بيرسل موجات صوتية، ترجع كـ echoes، يستقبلها الـ probe، والـ CPU بيعالجها ويعرض صورة 2D.");
+X("Compare between 3D Ultrasound Imaging and Doppler Ultrasound in terms of their working principles and clinical applications.",[US_W2].concat(US_W2b),0,"الـ 3D بيدمج عدة صور 2D بـ software، والـ Doppler بيقيس تغيّر تردد الـ echo لحساب سرعة تدفق الدم.");
+
+/* ---------- File 4: X-ray short answers (3) ---------- */
+X("Mention the three main components of an X-ray machine.",["Operating Console. High Frequency Generator. X-ray Tube.","Collimator. Grid. Film.","Cathode. Anode. Bucky.","Transducer. CPU. Display."],0,"المكونات الرئيسية الثلاثة: Operating Console وHigh Frequency Generator وX-ray Tube.");
+X("What is the main function of the Collimator and Grid?",["Collimator: Restricts the X-ray beam. Grid: Eliminates scattered radiation.","Collimator: Eliminates scattered radiation. Grid: Restricts the X-ray beam.","Collimator: Produces electrons. Grid: Heats the filament.","Collimator: Records the image. Grid: Controls kVp."],0,"الـ Collimator بيحدّ من الـ X-ray beam، والـ Grid بيزيل الإشعاع المتناثر (scattered radiation).");
+X("What are the internal parts of the X-ray tube?",["Cathode. Anode.","Collimator. Grid.","Operating Console. Generator.","Protective Housing. Tube Support."],0,"الأجزاء الداخلية للـ X-ray tube هي الـ Cathode والـ Anode.");
+
+/* ---------- File 4: X-ray MCQ (10) ---------- */
+M("The heart of an X-ray machine is:",["Collimator","X-ray Tube","Grid","Film"],1,"قلب جهاز الـ X-ray هو الـ X-ray Tube.");
+M("The Cathode is:",["A heated filament","A lead plate","A flat tungsten disc","A glass envelope"],0,"الـ Cathode هو heated filament.");
+M("Thermionic emission occurs when:",["The anode is cooled","The filament is heated","The grid absorbs radiation","The film is exposed"],1,"الـ Thermionic emission بيحصل لما الـ filament يتسخّن.");
+M("The Anode is made of:",["Aluminum","Copper","Tungsten","Lead"],2,"الـ Anode مصنوع من الـ Tungsten.");
+M("The Operating Console controls:",["Patient position only","kVp, mA, and exposure time","Film size only","Grid movement only"],1,"الـ Operating Console بيتحكم في الـ kVp وmA وexposure time.");
+M("Which component supplies power to the X-ray tube?",["High Frequency Generator","Collimator","Bucky","Film"],0,"الـ High Frequency Generator بيوفّر الطاقة للـ X-ray tube.");
+M("The Collimator is used to:",["Produce electrons","Reduce scattered radiation","Restrict the X-ray beam","Record the image"],2,"الـ Collimator بيحدّ من الـ X-ray beam.");
+M("The Grid is placed:",["Before the patient","After the patient","Inside the Cathode","Inside the Generator"],1,"الـ Grid بيتحط بعد المريض.");
+M("The Bucky is used to:",["Support the Grid and image receptor","Produce X-rays","Heat the filament","Control kVp"],0,"الـ Bucky بيدعم الـ Grid والـ image receptor.");
+M("Dense tissues such as bones appear __ on the X-ray film.",["Black","Dark gray","White","Transparent"],2,"الأنسجة الكثيفة زي الـ bones بتظهر white على الـ film.");
+
+/* ---------- File 5: Question Bank (34 fill-in / short answers) ---------- */
+const EQ=["Diagnostics Equipment","Therapeutic Equipment","Life support Equipment","Laboratory Equipment"];
+X("…………… is the scientific department that applies principles drawn from engineering and science to solve clinical and biological problems.",["Biomedical Engineering","Mechanical Engineering","Clinical Chemistry","Medical Physics"],0,"الـ Biomedical Engineering هو القسم العلمي اللي بيطبّق مبادئ الهندسة والعلوم لحل المشكلات الإكلينيكية والبيولوجية.");
+X("write three types of medical devices………………………………………",["Clinical Equipment, Laboratory Equipment, Research Equipment","Clinical Equipment, Industrial Equipment, Research Equipment","Laboratory Equipment, Office Equipment, Clinical Equipment","Research Equipment, Educational Equipment, Laboratory Equipment"],0,"الأنواع الثلاثة: Clinical وLaboratory وResearch Equipment.");
+X("……………main purpose is to help doctors detect and diagnose diseases.",EQ,0,"الـ Diagnostics Equipment هدفها الأساسي مساعدة الأطباء في اكتشاف وتشخيص الأمراض.");
+X("ECG, EEG, X-ray machines, CT Scanners, MRI machines are types of………………………………",EQ,0,"الـ ECG وEEG وX-ray وCT وMRI أنواع من الـ Diagnostics Equipment.");
+X("……………… used after surgeries and other medical treatments to help patients recover.",EQ,1,"الـ Therapeutic Equipment بتُستخدم بعد العمليات والعلاجات لمساعدة المرضى على التعافي.");
+X("Medical Lasers, Endoscopes, Anesthesia machines are types of…………………",EQ,1,"الـ Medical Lasers وEndoscopes وAnesthesia machines أنواع من الـ Therapeutic Equipment.");
+X("…. used to maintain a patient’s organs functioning .",EQ,2,"الـ Life support Equipment بتُستخدم للحفاظ على عمل أعضاء المريض.");
+X("Hemodialysis, Ventilators, Defibrillator are types of………….",EQ,2,"الـ Hemodialysis وVentilators وDefibrillator أنواع من الـ Life support Equipment.");
+X("List three types of laboratory equipment:",["sample separation, Microscopy, Hematology","sample separation, Microscopy, Defibrillation","Hematology, Ventilation, Microscopy","Microscopy, Anesthesia, Hematology"],0,"الأنواع الثلاثة: sample separation وMicroscopy وHematology.");
+X("In the figure shown what kind of equipment: [الشكل: قلب صناعي (artificial heart) وصورة hip hemi-arthroplasty]",["Prosthetic Devices & Implants","Diagnostic Imaging Devices","Laboratory Analyzers","Life support Ventilators"],0,"الصور بتوضّح قلب صناعي ومفصل ورك بديل، وكلاهما من الـ Prosthetic Devices & Implants.");
+X("…………… is the process of recording the electrical activity of the heart over a period of time using electrodes placed on the skin.",["Electrocardiography","Electroencephalography","Electromyography","Electroretinography"],0,"الـ Electrocardiography هي عملية تسجيل النشاط الكهربائي للقلب بـ electrodes على الجلد.");
+X("…………… detect the tiny electrical changes on the skin that arise from the heart muscle",["electrodes","amplifiers","filters","transducers"],0,"الـ electrodes بتكشف التغيّرات الكهربائية الصغيرة على الجلد الناتجة من عضلة القلب.");
+X("ECG is used to……….",["Diagnose and assist in treating heart disease and arrhythmias. Determine a patient’s response to drug therapy. Reveal changes in heart function.","Measure blood glucose. Determine a patient’s response to drug therapy. Reveal changes in heart function.","Diagnose bone fractures. Locate kidney stones. Measure lung volume.","Measure oxygen saturation only."],0,"الـ ECG بيُستخدم لتشخيص ومساعدة علاج أمراض القلب والـ arrhythmias، ومعرفة استجابة المريض للدواء، وكشف تغيّرات وظيفة القلب.");
+X("The upper two chambers of the heart are Called…………..",["Atria","Ventricles","Heart valves","Septa"],0,"الحجرتان العلويتان هما الـ Atria.");
+X("The lower two chambers are called……………..",["Atria","Ventricles","Heart valves","Septa"],1,"الحجرتان السفليتان هما الـ Ventricles.");
+X("ECG unit consists of…………….",["filters & amplifier","transducer & CPU","collimator & grid","vaporizer & flowmeter"],0,"وحدة الـ ECG بتتكوّن من filters و amplifier.");
+X("…………… in contact with the body that makes an electrical circuit with the ECG.",["A conductive pad","A rubber strap","An earth cable","A glass tube"],0,"الـ conductive pad هو اللي بيلمس الجسم ويكوّن دائرة كهربائية مع الـ ECG.");
+X("The most common electrode is the……………..",["silver and silver chloride electrode","sodium and sodium chloride electrode","iron and iron chloride electrode","silicon and silicon chloride electrode"],0,"أشهر electrode هو الـ silver and silver chloride (Ag AgCl).");
+X("The contraction in the heart is collected by the …………….",["sino atrial(SA) node","atrioventricular (AV) node","ventricles","heart valves"],0,"انقباض القلب بيتجمّع بواسطة الـ sino atrial (SA) node.");
+X("what kind of ECG artifacts? [الشكل: تسجيل ECG بموجات P وT مقلوبة]",["Reversed leads","AC interference","Patient movement","Muscle Tremor"],0,"الموجات المقلوبة في التسجيل علامة على الـ Reversed leads.");
+X("what kind of ECG artifacts? [الشكل: خط أساس سميك ومتذبذب بانتظام]",["Reversed leads","AC interference","Patient movement","Muscle Tremor"],1,"الخط السميك المتذبذب بانتظام هو AC interference.");
+X("Patient movement [الشكل: خط أساس متمايل وغير مستقر]",["Reversed leads","AC interference","Patient movement","Muscle Tremor"],2,"الخط المتمايل (baseline wander) ده نتيجة Patient movement.");
+X("Muscle Tremor [الشكل: اضطراب عشوائي حاد في جزء من التسجيل]",["Reversed leads","AC interference","Patient movement","Muscle Tremor"],3,"الاضطرابات العشوائية الحادة نتيجة Muscle Tremor.");
+X("…… a noninvasive method for monitoring a person's oxygen saturation.",["Pulse oximetry","Electrocardiography","Electroencephalography","Electrosurgery"],0,"الـ Pulse oximetry طريقة غير جراحية لمراقبة تشبّع الأكسجين.");
+X("Pulse oximetry tells : -SPO2 -Pulse rate",["SPO2 and Pulse rate","ECG and Pulse rate","SPO2 and Blood pressure","Temperature and Pulse rate"],0,"الـ Pulse oximetry بيبيّن الـ SPO2 والـ Pulse rate.");
+T("Deoxygenated hemoglobin absorbs more red light and allows more infrared light to pass through.",0,"العبارة صح: الـ Deoxygenated hemoglobin بيمتص red light أكتر ويسمح بمرور infrared light أكتر.");
+T("Oxygenated hemoglobin absorbs more infrared light and allows more red lights to pass through.",0,"العبارة صح: الـ Oxygenated hemoglobin بيمتص infrared light أكتر ويسمح بمرور red light أكتر.");
+T("Red light is in the (660 nm) wavelength light band.",0,"العبارة صح: الـ Red light عند 660 nm.");
+T("Infrared light is in the 900-940nm wavelength Light.",0,"العبارة صح: الـ Infrared light عند 900-940 nm.");
+T("Oximetry Probe Placement: -Finger -Heel -Earlobe",0,"العبارة صح: الـ probe بيتحط على الـ Finger أو الـ Heel أو الـ Earlobe.");
+T("Sensors Divided into 2 components: Transmitter &receiver",0,"العبارة صح: الـ sensors بتنقسم إلى Transmitter وreceiver.");
+X("…………… measures the amount of light Passes through the tissue as in a finger probe.",["Transmittance","Reflectance","Absorbance","Refraction"],0,"الـ Transmittance بتقيس كمية الضوء اللي بتعدّي خلال النسيج زي الـ finger probe.");
+X("…………… measures the amount of light reflected back to the probe.",["Transmittance","Reflectance","Absorbance","Refraction"],1,"الـ Reflectance بتقيس كمية الضوء المنعكس راجع للـ probe.");
+X("what are the Limitations for pulse oximetry?",["lipids in blood plasma. interference from external light or color, including nail polish. having cold hands or poor circulation. carbon monoxide poisoning can’t be altered pulse oximeter.","high blood pressure. X-ray radiation. patient age. blood type.","ECG lead placement. muscle tremor. AC interference. reversed leads.","oxygen cylinder pressure. flowmeter errors. vaporizer settings. soda lime exhaustion."],0,"من حدود الـ pulse oximetry: lipids في الـ plasma، والتداخل من الضوء الخارجي أو الألوان (زي nail polish)، وبرودة الإيدين أو ضعف الدورة، والتسمم بـ carbon monoxide.");
+
+/* ===================== APP LOGIC ===================== */
+const $=id=>document.getElementById(id);
+const CATS=[["mcq","Multiple Choice","MCQ"],["tf","True / False","T / F"],["match","Complete & Short Answer","Complete"]];
+const LS="bme_quiz_v1";
+let selCat="all",list=[],P={},A={},el=0,tm=null,running=false,pend=false,trState=0,revF="all";
+const key=q=>q.cat+q.n;
+const catName=c=>CATS.filter(x=>x[0]===c)[0][1];
+const catShort=c=>CATS.filter(x=>x[0]===c)[0][2];
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function byKey(k){return ALL.filter(q=>key(q)===k)[0];}
+
+function buildCats(){
+  const g=$("catGroup");g.innerHTML="";
+  const items=[["all","الكل ("+ALL.length+")"]].concat(CATS.map(c=>[c[0],c[1]+" ("+ALL.filter(q=>q.cat===c[0]).length+")"]));
+  items.forEach(it=>{
+    const b=document.createElement("button");b.className="filter-btn"+(selCat===it[0]?" active":"");b.textContent=it[1];
+    b.onclick=()=>{selCat=it[0];buildCats();};g.appendChild(b);
+  });
+  $("qCount").textContent=selCat==="all"?ALL.length:ALL.filter(q=>q.cat===selCat).length;
+}
+function freshList(){
+  let l=[];
+  CATS.forEach(c=>{
+    if(selCat==="all"||selCat===c[0]){let a=ALL.filter(q=>q.cat===c[0]);if($("shQ").checked)a=shuf(a);l=l.concat(a);}
+  });
+  return l;
+}
+function startQuiz(){launch(freshList(),null);}
+function launch(l,st){
+  list=l;P=(st&&st.P)||{};A=(st&&st.A)||{};el=(st&&st.el)||0;pend=false;running=true;
+  list.forEach(q=>{const k=key(q);if(!P[k]){let p=q.opts.map((_,i)=>i);if($("shO").checked&&q.cat!=="tf")p=shuf(p);P[k]=p;}});
+  $("startScreen").style.display="none";$("stickyBar").style.display="block";$("quizWrapper").style.display="block";
+  $("resultsBox").style.display="none";$("cardsContainer").style.display="block";$("submitWrap").style.display="block";
+  $("unPanel").style.display="none";$("submitBtn").classList.remove("locked");$("submitBtn").textContent="عرض النتيجة ✔";$("submitHint").textContent="";
+  render();list.forEach(q=>{if(key(q) in A)paint(q);});
+  stats();tabs();applyTr();
+  clearInterval(tm);tm=setInterval(()=>{el++;$("sT").textContent="⏱ "+fmt(el);if(el%5===0)save();},1000);
+  setSh();window.scrollTo(0,0);
+}
+function setSh(){document.documentElement.style.setProperty("--sh",$("stickyBar").offsetHeight+"px");}
+window.addEventListener("resize",setSh);
+
+function render(){
+  const C=$("cardsContainer");C.innerHTML="";let last="";
+  list.forEach((q,idx)=>{
+    const k=key(q);
+    if(q.cat!==last){
+      last=q.cat;const h=document.createElement("div");h.className="sec-hdr";h.id="sec-"+q.cat;
+      h.innerHTML='<span class="line"></span><span class="lbl"></span><span class="line r"></span>';
+      h.querySelector(".lbl").textContent=catName(q.cat);C.appendChild(h);
+    }
+    const d=document.createElement("div");d.className="q-card";d.id="c-"+k;
+    d.innerHTML='<div class="q-header"><span class="q-num"></span><span class="cat-tag"></span><span class="type-tag"></span></div><div class="q-text"></div><div class="tr-q"></div><div class="opts"></div><div class="q-feedback"></div>';
+    d.querySelector(".q-num").textContent=q.n;
+    d.querySelector(".cat-tag").textContent=catName(q.cat);
+    d.querySelector(".type-tag").textContent=catShort(q.cat);
+    d.querySelector(".q-text").textContent=q.q;
+    const tq=d.querySelector(".tr-q");if(q.tq)tq.textContent=q.tq;else tq.style.display="none";
+    const O=d.querySelector(".opts");
+    P[k].forEach((o,pos)=>{
+      const b=document.createElement("button");b.className="opt";b.setAttribute("data-letter",String.fromCharCode(65+pos));
+      b.innerHTML='<span class="otxt"></span><span class="tr-o"></span>';
+      b.querySelector(".otxt").textContent=q.opts[o];
+      b.querySelector(".tr-o").textContent=(q.to&&q.to[o])||"";
+      b.onclick=()=>pick(q,pos);O.appendChild(b);
+    });
+    C.appendChild(d);
+  });
+}
+function pick(q,pos){
+  const k=key(q);if(k in A)return;
+  A[k]=P[k][pos];paint(q);
+  if(pend){pend=false;$("unPanel").style.display="none";$("submitBtn").classList.remove("locked");$("submitBtn").textContent="عرض النتيجة ✔";$("submitHint").textContent="";}
+  stats();tabs();save();
+}
+function paint(q){
+  const k=key(q),card=$("c-"+k);if(!card||!(k in A))return;
+  const sel=A[k],ok=sel===q.c;
+  card.classList.add(ok?"answered-correct":"answered-wrong");
+  card.querySelectorAll(".opt").forEach((b,pos)=>{
+    b.disabled=true;const o=P[k][pos];
+    if(o===q.c)b.classList.add("correct");else if(o===sel)b.classList.add("wrong");
+  });
+  const fb=card.querySelector(".q-feedback");fb.className="q-feedback "+(ok?"correct":"wrong");fb.style.display="block";
+  fb.textContent=(ok?"✅ إجابة صحيحة. ":"❌ إجابة خاطئة. الإجابة الصحيحة: "+q.opts[q.c]+". ")+q.exp;
+}
+function counts(){
+  let c=0,w=0;list.forEach(q=>{const k=key(q);if(k in A){if(A[k]===q.c)c++;else w++;}});
+  return {c:c,w:w,a:c+w};
+}
+function stats(){
+  const s=counts(),n=list.length;
+  $("sNum").textContent=s.a+"/"+n;$("sC").textContent="✅ "+s.c;$("sW").textContent="❌ "+s.w;
+  $("sP").textContent="📊 "+(s.a?Math.round(s.c/s.a*100):0)+"%";
+  $("sFill").style.width=(n?s.a/n*100:0)+"%";$("sT").textContent="⏱ "+fmt(el);
+}
+function tabs(){
+  const R=$("tabsRow");R.innerHTML="";
+  CATS.forEach(c=>{
+    const qs=list.filter(q=>q.cat===c[0]);if(!qs.length)return;
+    const done=qs.filter(q=>key(q) in A).length;
+    const b=document.createElement("button");b.className="stab"+(done<qs.length?" warn":"");
+    b.textContent=c[2]+" "+done+"/"+qs.length;
+    b.onclick=()=>{const e=$("sec-"+c[0]);if(e)e.scrollIntoView({behavior:"smooth"});};
+    R.appendChild(b);
+  });
+  setSh();
+}
+function scrollToQ(k){closeMap();const e=$("c-"+k);if(e)e.scrollIntoView({behavior:"smooth"});}
+
+/* translation toggles */
+function applyTr(){document.body.dataset.trq=$("trQ").checked?"1":"0";document.body.dataset.tro=$("trO").checked?"1":"0";}
+function cycleTr(){
+  trState=(trState+1)%3;
+  $("trQ").checked=trState>=1;$("trO").checked=trState===2;applyTr();
+  $("trBtn").textContent=["🌐","🌐 Q","🌐 Q+A"][trState];
+}
+$("trQ").addEventListener("change",applyTr);$("trO").addEventListener("change",applyTr);
+
+/* map */
+function openMap(){
+  const S=$("mapSheet");
+  S.innerHTML='<div class="mhead"><b>🗺 خريطة الأسئلة</b><button class="hbtn" onclick="closeMap()">✖</button></div><div class="mleg"><span>🟩 صح</span><span>🟥 غلط</span><span>⬜ لم يُجب</span></div>';
+  CATS.forEach(c=>{
+    const qs=list.filter(q=>q.cat===c[0]);if(!qs.length)return;
+    const h=document.createElement("div");h.className="mgrp";h.textContent=c[1];S.appendChild(h);
+    const g=document.createElement("div");g.className="mgrid";
+    qs.forEach(q=>{
+      const k=key(q),b=document.createElement("button");b.className="mcell"+((k in A)?(A[k]===q.c?" ok":" no"):"");
+      b.textContent=q.n;b.onclick=()=>scrollToQ(k);g.appendChild(b);
+    });
+    S.appendChild(g);
+  });
+  $("mapOv").style.display="flex";
+}
+function closeMap(){$("mapOv").style.display="none";}
+$("mapOv").addEventListener("click",e=>{if(e.target===$("mapOv"))closeMap();});
+
+/* submit & results */
+function showResults(){
+  const un=list.filter(q=>!(key(q) in A));
+  if(un.length&&!pend){
+    pend=true;const P2=$("unPanel");P2.style.display="block";P2.innerHTML="";
+    const t=document.createElement("div");t.className="un-title";
+    t.textContent="لسه فيه "+un.length+" سؤال لم تجب عنهم. اضغط الزر مرة تانية لو عايز تنهي الاختبار.";P2.appendChild(t);
+    CATS.forEach(c=>{
+      const qs=un.filter(q=>q.cat===c[0]);if(!qs.length)return;
+      const g=document.createElement("div");g.className="un-grp";g.textContent=c[1];P2.appendChild(g);
+      const w=document.createElement("div");w.className="un-chips";
+      qs.forEach(q=>{const b=document.createElement("button");b.className="un-chip";b.textContent=q.n;b.onclick=()=>scrollToQ(key(q));w.appendChild(b);});
+      P2.appendChild(w);
+    });
+    P2.classList.remove("flash");void P2.offsetWidth;P2.classList.add("flash");
+    $("submitBtn").classList.add("locked");$("submitBtn").textContent="إنهاء على أي حال";
+    P2.scrollIntoView({behavior:"smooth",block:"center"});return;
+  }
+  finish();
+}
+function finish(){
+  running=false;clearInterval(tm);try{localStorage.removeItem(LS);}catch(e){}
+  const s=counts(),n=list.length,un=n-s.a,pct=n?Math.round(s.c/n*100):0;
+  $("cardsContainer").style.display="none";$("submitWrap").style.display="none";$("resultsBox").style.display="block";
+  $("rPct").textContent=pct+"%";$("rFrac").textContent=s.c+"/"+n;
+  $("rC").textContent=s.c;$("rW").textContent=s.w;$("rU").textContent=un;$("rT").textContent=fmt(el);
+  $("rMsg").textContent=pct>=90?"ممتاز! مستواك رائع 🌟":pct>=75?"جيد جدًا، كمّل 👏":pct>=50?"مقبول، محتاج مراجعة أكتر 📚":"محتاج تذاكر تاني وتعيد المحاولة 💪";
+  $("btnWrong").style.display=(s.w+un)?"block":"none";
+  const ring=$("ringFg");ring.style.strokeDashoffset=440;setTimeout(()=>{ring.style.strokeDashoffset=440*(1-pct/100);},60);
+  revF="all";buildRev();window.scrollTo(0,0);
+}
+function buildRev(){
+  const F=$("revFilters");F.innerHTML="";
+  [["all","الكل"],["wrong","الغلط"],["right","الصح"],["skip","بدون إجابة"]].forEach(f=>{
+    const b=document.createElement("button");b.className="rf"+(revF===f[0]?" active":"");b.textContent=f[1];
+    b.onclick=()=>{revF=f[0];buildRev();};F.appendChild(b);
+  });
+  const L=$("revList");L.innerHTML="";let shown=0;
+  list.forEach(q=>{
+    const k=key(q),has=k in A,ok=has&&A[k]===q.c;
+    if(revF==="wrong"&&!(has&&!ok))return;if(revF==="right"&&!ok)return;if(revF==="skip"&&has)return;
+    shown++;
+    const d=document.createElement("div");d.className="rev-item "+(ok?"right":"wrong");
+    d.innerHTML='<div class="rt"></div><div class="yours"></div><div class="right-ans"></div><div class="exp"></div>';
+    d.querySelector(".rt").textContent=catShort(q.cat)+" #"+q.n+" — "+q.q;
+    const y=d.querySelector(".yours");
+    if(!has)y.textContent="لم تجب عن هذا السؤال";else if(ok)y.style.display="none";else y.textContent="إجابتك: "+q.opts[A[k]];
+    d.querySelector(".right-ans").textContent="الإجابة الصحيحة: "+q.opts[q.c];
+    d.querySelector(".exp").textContent=q.exp;L.appendChild(d);
+  });
+  if(!shown){const e=document.createElement("div");e.className="rev-empty";e.textContent="لا توجد أسئلة في هذا الفلتر";L.appendChild(e);}
+}
+function retryAll(){launch(freshList(),null);}
+function retryWrong(){
+  const l=list.filter(q=>A[key(q)]!==q.c);
+  if(!l.length)return;
+  launch(l,null);
+}
+
+/* save / resume / home */
+function save(){
+  if(!running)return;
+  try{localStorage.setItem(LS,JSON.stringify({ids:list.map(key),P:P,A:A,el:el,sel:selCat,sh:[$("shQ").checked,$("shO").checked,$("trQ").checked,$("trO").checked]}));}catch(e){}
+}
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s&&s.ids&&s.ids.length&&Object.keys(s.A||{}).length<s.ids.length)return s;}catch(e){}return null;}
+function showResume(){
+  const R=$("resumeBox");R.innerHTML="";const s=loadSaved();if(!s)return;
+  R.className="resume-box";
+  R.innerHTML='<span></span><span><button class="go">كمّل</button><button class="no">ابدأ من جديد</button></span>';
+  R.querySelector("span").textContent="عندك اختبار محفوظ ("+Object.keys(s.A).length+"/"+s.ids.length+") — تكمّل؟";
+  R.querySelector(".go").onclick=()=>{
+    selCat=s.sel||"all";[$("shQ"),$("shO"),$("trQ"),$("trO")].forEach((c,i)=>c.checked=!!(s.sh&&s.sh[i]));
+    const l=s.ids.map(byKey).filter(Boolean);launch(l,{P:s.P,A:s.A,el:s.el});
+  };
+  R.querySelector(".no").onclick=()=>{try{localStorage.removeItem(LS);}catch(e){}R.innerHTML="";R.className="";};
+}
+function goHome(ask){
+  if(ask&&running&&!confirm("الرجوع للرئيسية؟ تقدمك محفوظ وتقدر تكمّل بعدين."))return;
+  if(running)save();
+  running=false;clearInterval(tm);
+  $("stickyBar").style.display="none";$("quizWrapper").style.display="none";$("startScreen").style.display="block";
+  buildCats();showResume();window.scrollTo(0,0);
+}
+buildCats();showResume();
+</script>
+</body>
+</html>
